@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI性格测试</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">MBTI测试</h1>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-page="home">首页</a></li>
+                <li><a href="#test" class="nav-link" data-page="test">开始测试</a></li>
+                <li><a href="#about" class="nav-link" data-page="about">关于MBTI</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 页面容器 -->
+    <div class="page-container">
+        <!-- 首页 -->
+        <section id="home" class="page active">
+            <div class="container">
+                <div class="hero">
+                    <h2>✨ 发现你的专属性格密码 ✨</h2>
+                    <p>想知道你是哪种MBTI性格类型吗？超准的性格测试来啦！只需几分钟，解锁你的性格特质，找到最真实的自己～</p>
+                    <button class="btn btn-primary" id="start-test-btn">🌟 立即测试</button>
+                </div>
+                <div class="features">
+                    <div class="feature">
+                        <h3>🎯 科学靠谱</h3>
+                        <p>基于荣格心理学理论，专业又好玩，结果超准的！</p>
+                    </div>
+                    <div class="feature">
+                        <h3>⏱️ 快速便捷</h3>
+                        <p>10分钟搞定，随时随地想测就测，超方便～</p>
+                    </div>
+                    <div class="feature">
+                        <h3>🆓 完全免费</h3>
+                        <p>不用注册，不用付费，直接开测！</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 测试页面 -->
+        <section id="test" class="page">
+            <div class="container">
+                <div class="test-header">
+                    <h2>💖 MBTI性格测试</h2>
+                    <p class="test-progress">问题 <span id="current-question">1</span>/<span id="total-questions">40</span></p>
+                </div>
+                <div class="test-content">
+                    <div class="question-container">
+                        <h3 id="question-text">问题加载中...</h3>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="answer" value="1" required>
+                                <span>非常不符合</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="answer" value="2">
+                                <span>不太符合</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="answer" value="3">
+                                <span>一般</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="answer" value="4">
+                                <span>比较符合</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="answer" value="5">
+                                <span>非常符合</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="test-controls">
+                        <button class="btn btn-secondary" id="prev-btn" disabled>上一题</button>
+                        <button class="btn btn-primary" id="next-btn">下一题</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 结果页面 -->
+        <section id="result" class="page">
+            <div class="container">
+                <div class="result-header">
+                    <h2>🎉 你的MBTI性格类型来啦！</h2>
+                </div>
+                <div class="result-content">
+                    <div class="result-type">
+                        <h3 id="personality-type">ISTJ</h3>
+                        <p id="type-description">物流师型人格</p>
+                    </div>
+                    <div class="result-details">
+                        <div class="trait">
+                            <span class="trait-name">外向(E) / 内向(I)</span>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="ei-bar" style="width: 30%"></div>
+                            </div>
+                            <span class="trait-value" id="ei-value">I</span>
+                        </div>
+                        <div class="trait">
+                            <span class="trait-name">感觉(S) / 直觉(N)</span>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="sn-bar" style="width: 60%"></div>
+                            </div>
+                            <span class="trait-value" id="sn-value">S</span>
+                        </div>
+                        <div class="trait">
+                            <span class="trait-name">思考(T) / 情感(F)</span>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="tf-bar" style="width: 70%"></div>
+                            </div>
+                            <span class="trait-value" id="tf-value">T</span>
+                        </div>
+                        <div class="trait">
+                            <span class="trait-name">判断(J) / 知觉(P)</span>
+                            <div class="trait-bar">
+                                <div class="trait-fill" id="jp-bar" style="width: 40%"></div>
+                            </div>
+                            <span class="trait-value" id="jp-value">J</span>
+                        </div>
+                    </div>
+                    <div class="result-description">
+                        <h4>类型特点</h4>
+                        <p id="personality-description">ISTJ型的人是实际、逻辑、现实、负责的人。他们重视传统和秩序，喜欢结构化的环境，并且致力于完成任务。</p>
+                    </div>
+                    <div class="result-actions">
+                        <button class="btn btn-secondary" id="retake-test-btn">重新测试</button>
+                        <button class="btn btn-primary" id="share-result-btn">分享结果</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于页面 -->
+        <section id="about" class="page">
+            <div class="container">
+                <h2>关于MBTI</h2>
+                <div class="about-content">
+                    <p>✨ MBTI（迈尔斯-布里格斯类型指标）是当下最火的性格测试工具啦！它是由布里格斯母女基于荣格心理学理论开发的，超准的～</p>
+                    <h3>🌟 四个性格维度</h3>
+                    <ul>
+                        <li><strong>外向(E) / 内向(I)</strong> - 你是喜欢热闹还是独处？</li>
+                        <li><strong>感觉(S) / 直觉(N)</strong> - 你是注重细节还是喜欢想象？</li>
+                        <li><strong>思考(T) / 情感(F)</strong> - 你做决定时是理性还是感性？</li>
+                        <li><strong>判断(J) / 知觉(P)</strong> - 你是喜欢计划还是随遇而安？</li>
+                    </ul>
+                    <h3>🌈 16种性格类型</h3>
+                    <p>这四个维度组合起来，就形成了16种独特的性格类型，每种类型都有自己的闪光点！</p>
+                    <p>通过MBTI测试，你可以更了解自己，改善人际关系，找到适合的职业方向，甚至在恋爱中也能更懂彼此哦～</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 MBTI测试网站 | 仅供参考，非专业心理评估工具</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
