@@ -2,172 +2,829 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MBTI性格测试</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>酒格心理测试｜找到属于你的那杯酒</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; 
+        }
+        body {
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8d5c0 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 28px;
+            color: #8B3A3A;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .question-num {
+            display: inline-block;
+            background: #8B3A3A;
+            color: white;
+            border-radius: 30px;
+            padding: 4px 12px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #f9f5f0;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        .option:hover {
+            background: #f0e6dc;
+            transform: translateX(4px);
+        }
+        .option.selected {
+            background: #e8d5c0;
+            border-color: #8B3A3A;
+            box-shadow: 0 2px 8px rgba(139,58,58,0.2);
+        }
+        .option-letter {
+            font-weight: 700;
+            color: #8B3A3A;
+            min-width: 28px;
+            font-size: 16px;
+        }
+        .option-text {
+            color: #333;
+            line-height: 1.4;
+            font-size: 14px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        button {
+            flex: 1;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-primary {
+            background: #8B3A3A;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #6b2a2a;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: #ccc;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #bbb;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            margin-bottom: 20px;
+        }
+        .result-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+        .result-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #8B3A3A;
+            margin-bottom: 8px;
+        }
+        .result-sub {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f0e6dc;
+        }
+        .result-desc {
+            text-align: left;
+            background: #f9f5f0;
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 20px;
+            line-height: 1.7;
+            color: #444;
+            font-size: 15px;
+        }
+        .result-tagline {
+            display: inline-block;
+            background: #e8d5c0;
+            color: #8B3A3A;
+            border-radius: 30px;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 20px;
+            font-style: italic;
+        }
+        
+        .result-qrcode {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #f0e6dc;
+            text-align: center;
+        }
+        .result-qrcode .qr-title {
+            font-size: 14px;
+            color: #8B3A3A;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .result-qrcode .qr-img {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            background: #f0e6dc;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .result-qrcode .qr-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .result-qrcode .qr-note {
+            font-size: 11px;
+            color: #999;
+            margin-top: 8px;
+        }
+        
+        .progress {
+            background: rgba(255,255,255,0.9);
+            border-radius: 30px;
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #8B3A3A;
+            font-weight: 500;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 12px;
+        }
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 600px) {
+            .question-text {
+                font-size: 16px;
+            }
+            .result-title {
+                font-size: 26px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav class="navbar">
-        <div class="container">
-            <h1 class="logo">MBTI测试</h1>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link active" data-page="home">首页</a></li>
-                <li><a href="#test" class="nav-link" data-page="test">开始测试</a></li>
-                <li><a href="#about" class="nav-link" data-page="about">关于MBTI</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- 页面容器 -->
-    <div class="page-container">
-        <!-- 首页 -->
-        <section id="home" class="page active">
-            <div class="container">
-                <div class="hero">
-                    <h2>✨ 发现你的专属性格密码 ✨</h2>
-                    <p>想知道你是哪种MBTI性格类型吗？超准的性格测试来啦！只需几分钟，解锁你的性格特质，找到最真实的自己～</p>
-                    <button class="btn btn-primary" id="start-test-btn">🌟 立即测试</button>
-                </div>
-                <div class="features">
-                    <div class="feature">
-                        <h3>🎯 科学靠谱</h3>
-                        <p>基于荣格心理学理论，专业又好玩，结果超准的！</p>
-                    </div>
-                    <div class="feature">
-                        <h3>⏱️ 快速便捷</h3>
-                        <p>10分钟搞定，随时随地想测就测，超方便～</p>
-                    </div>
-                    <div class="feature">
-                        <h3>🆓 完全免费</h3>
-                        <p>不用注册，不用付费，直接开测！</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 测试页面 -->
-        <section id="test" class="page">
-            <div class="container">
-                <div class="test-header">
-                    <h2>💖 MBTI性格测试</h2>
-                    <p class="test-progress">问题 <span id="current-question">1</span>/<span id="total-questions">40</span></p>
-                </div>
-                <div class="test-content">
-                    <div class="question-container">
-                        <h3 id="question-text">问题加载中...</h3>
-                        <div class="options">
-                            <label class="option">
-                                <input type="radio" name="answer" value="1" required>
-                                <span>非常不符合</span>
-                            </label>
-                            <label class="option">
-                                <input type="radio" name="answer" value="2">
-                                <span>不太符合</span>
-                            </label>
-                            <label class="option">
-                                <input type="radio" name="answer" value="3">
-                                <span>一般</span>
-                            </label>
-                            <label class="option">
-                                <input type="radio" name="answer" value="4">
-                                <span>比较符合</span>
-                            </label>
-                            <label class="option">
-                                <input type="radio" name="answer" value="5">
-                                <span>非常符合</span>
-                            </label>
-                        </div>
-                    </div>
-                    <div class="test-controls">
-                        <button class="btn btn-secondary" id="prev-btn" disabled>上一题</button>
-                        <button class="btn btn-primary" id="next-btn">下一题</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 结果页面 -->
-        <section id="result" class="page">
-            <div class="container">
-                <div class="result-header">
-                    <h2>🎉 你的MBTI性格类型来啦！</h2>
-                </div>
-                <div class="result-content">
-                    <div class="result-type">
-                        <h3 id="personality-type">ISTJ</h3>
-                        <p id="type-description">物流师型人格</p>
-                    </div>
-                    <div class="result-details">
-                        <div class="trait">
-                            <span class="trait-name">外向(E) / 内向(I)</span>
-                            <div class="trait-bar">
-                                <div class="trait-fill" id="ei-bar" style="width: 30%"></div>
-                            </div>
-                            <span class="trait-value" id="ei-value">I</span>
-                        </div>
-                        <div class="trait">
-                            <span class="trait-name">感觉(S) / 直觉(N)</span>
-                            <div class="trait-bar">
-                                <div class="trait-fill" id="sn-bar" style="width: 60%"></div>
-                            </div>
-                            <span class="trait-value" id="sn-value">S</span>
-                        </div>
-                        <div class="trait">
-                            <span class="trait-name">思考(T) / 情感(F)</span>
-                            <div class="trait-bar">
-                                <div class="trait-fill" id="tf-bar" style="width: 70%"></div>
-                            </div>
-                            <span class="trait-value" id="tf-value">T</span>
-                        </div>
-                        <div class="trait">
-                            <span class="trait-name">判断(J) / 知觉(P)</span>
-                            <div class="trait-bar">
-                                <div class="trait-fill" id="jp-bar" style="width: 40%"></div>
-                            </div>
-                            <span class="trait-value" id="jp-value">J</span>
-                        </div>
-                    </div>
-                    <div class="result-description">
-                        <h4>类型特点</h4>
-                        <p id="personality-description">ISTJ型的人是实际、逻辑、现实、负责的人。他们重视传统和秩序，喜欢结构化的环境，并且致力于完成任务。</p>
-                    </div>
-                    <div class="result-actions">
-                        <button class="btn btn-secondary" id="retake-test-btn">重新测试</button>
-                        <button class="btn btn-primary" id="share-result-btn">分享结果</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 关于页面 -->
-        <section id="about" class="page">
-            <div class="container">
-                <h2>关于MBTI</h2>
-                <div class="about-content">
-                    <p>✨ MBTI（迈尔斯-布里格斯类型指标）是当下最火的性格测试工具啦！它是由布里格斯母女基于荣格心理学理论开发的，超准的～</p>
-                    <h3>🌟 四个性格维度</h3>
-                    <ul>
-                        <li><strong>外向(E) / 内向(I)</strong> - 你是喜欢热闹还是独处？</li>
-                        <li><strong>感觉(S) / 直觉(N)</strong> - 你是注重细节还是喜欢想象？</li>
-                        <li><strong>思考(T) / 情感(F)</strong> - 你做决定时是理性还是感性？</li>
-                        <li><strong>判断(J) / 知觉(P)</strong> - 你是喜欢计划还是随遇而安？</li>
-                    </ul>
-                    <h3>🌈 16种性格类型</h3>
-                    <p>这四个维度组合起来，就形成了16种独特的性格类型，每种类型都有自己的闪光点！</p>
-                    <p>通过MBTI测试，你可以更了解自己，改善人际关系，找到适合的职业方向，甚至在恋爱中也能更懂彼此哦～</p>
-                </div>
-            </div>
-        </section>
+<div class="container">
+    <div class="header">
+        <h1>🍷 酒格心理测试</h1>
+        <p>15道题，找到属于你的那杯酒</p>
     </div>
 
-    <!-- 页脚 -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 MBTI测试网站 | 仅供参考，非专业心理评估工具</p>
+    <!-- 题目区域 -->
+    <div id="questionsArea">
+        <div class="question-card" id="currentQuestionCard">
+            <div class="question-num" id="questionNum">第 1 / 15 题</div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
         </div>
-    </footer>
+    </div>
+    
+    <!-- 进度条和按钮 -->
+    <div id="progressBar" class="progress hidden">📝 已完成 0 / 15 题</div>
+    <div id="btnGroup" class="btn-group hidden">
+        <button id="prevBtn" class="btn-secondary">◀ 上一题</button>
+        <button id="nextBtn" class="btn-primary">下一题 ▶</button>
+    </div>
+    
+    <!-- 结果区域 -->
+    <div id="resultContainer" class="hidden"></div>
+    <div class="footer">⚡ 请凭第一直觉选择</div>
+</div>
 
-    <script src="script.js"></script>
+<script>
+    // ==================== 15道题目数据 ====================
+    const questions = [
+        { text: "朋友组的酒局，你一般怎么决定去不去？", options: ["基本都去，不想扫兴", "看心情，想喝就去", "看跟谁，对的人就去，不对的就推", "能不去就不去，在家躺着更舒服"] },
+        { text: "你如何看待酒局上的“劝酒”？", options: ["能喝就喝，不想扫大家的兴", "看人下菜，领导长辈就配合", "心里有数，不想喝就找个理由推掉", "直接说不喝，谁劝也没用"] },
+        { text: "你更认同哪种生活方式？", options: ["拼命搞钱，其他不重要", "及时行乐，今朝有酒今朝醉", "该卷卷，该躺躺，不委屈自己", "随大流，别人怎样我怎样"] },
+        { text: "你喝酒的时候，更在意什么？", options: ["气氛够不够嗨", "酒好不好喝", "喝完第二天舒不舒服", "能不能把别人喝倒"] },
+        { text: "面对“大家都在做的事”，你会？", options: ["跟着做，不想显得不合群", "先看看，再决定", "心里有数，不盲目跟风", "故意反着来，显自己特别"] },
+        { text: "你一般怎么选酒？", options: ["看广告推荐，什么火喝什么", "朋友推荐什么喝什么", "自己研究，找自己喜欢的口感", "随便，喝什么都行"] },
+        { text: "你如何看待“熬夜配枸杞”这类操作？", options: ["多此一举，熬就熬了还装什么", "有点用，但懒得做", "该熬熬该补补，对自己好不丢人", "完全不信，养生是智商税"] },
+        { text: "你喝完酒之后，通常会？", options: ["继续第二场", "倒头就睡", "喝点水，让自己舒服一点再睡", "发朋友圈，记录一下"] },
+        { text: "你希望别人怎么评价你？", options: ["很成功，事业强", "很靠谱，值得信赖", "很真实，有自己的一套", "很随和，好相处"] },
+        { text: "你更喜欢哪种酒局？", options: ["大型聚会，人多热闹", "有主题的局，比如品酒局、生日局", "两三个朋友，边喝边聊", "一个人喝，不用说话"] },
+        { text: "面对压力，你通常会？", options: ["硬扛，逼自己更努力", "找朋友吐槽发泄", "给自己放个假，调整好了再说", "逃避，不想面对"] },
+        { text: "朋友推荐一款你没喝过的酒，你会？", options: ["直接试试，反正不挑", "先问一下度数，太高就不喝", "了解一下风味和来历，感兴趣的才试", "只喝自己熟悉的，不想试新的"] },
+        { text: "你觉得自己更像哪种人？", options: ["卷王，永远在努力", "躺平派，能不动就不动", "有自己的节奏，不被别人带跑", "跟风派，别人怎样我怎样"] },
+        { text: "你如何形容自己的饮酒风格？", options: ["气氛担当，负责活跃", "千杯不醉，能喝", "微醺就好，不追求喝多", "来者不拒，喝到尽兴"] },
+        { text: "你的人生信条更接近？", options: ["不成功便成仁", "开心就好，别想太多", "尽兴地活，也认真地爱自己", "随遇而安，顺其自然"] }
+    ];
+
+    // 存储答案 (1-15)
+    let userAnswers = {};
+    let currentIndex = 0;  // 0-14
+
+    // 二维码图片 - 请替换为您的真实客服微信二维码
+    const QRCODE_IMG_SRC = "./img.jpg";
+    // const QRCODE_IMG_SRC = "https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://work.weixin.qq.com/kfid/kfcxxx";
+
+    // ==================== 判定逻辑 ====================
+    function getResult() {
+        // 统计选C的数量
+        let cCount = 0;
+        for (let q = 1; q <= 15; q++) {
+            if (userAnswers[q] === 'C') cCount++;
+        }
+        if (cCount >= 12) return '归淳红曲黄酒';
+        
+        const catMap = {
+            1: {A:1, B:3, C:3, D:3}, 2: {A:1, B:2, C:3, D:1},
+            3: {A:1, B:1, C:3, D:3}, 4: {A:1, B:2, C:3, D:2},
+            5: {A:1, B:3, C:3, D:2}, 6: {A:1, B:2, C:3, D:3},
+            7: {A:2, B:2, C:3, D:2}, 8: {A:1, B:3, C:3, D:1},
+            9: {A:2, B:1, C:3, D:3}, 10: {A:1, B:2, C:3, D:3},
+            11: {A:2, B:1, C:3, D:3}, 12: {A:1, B:2, C:3, D:3},
+            13: {A:2, B:3, C:3, D:3}, 14: {A:1, B:2, C:3, D:2},
+            15: {A:2, B:1, C:3, D:3}
+        };
+        
+        let scores = {1:0, 2:0, 3:0};
+        for (let q = 1; q <= 15; q++) {
+            let choice = userAnswers[q];
+            if (!choice) continue;
+            let cat = catMap[q]?.[choice];
+            if (cat !== undefined && scores[cat] !== undefined) scores[cat]++;
+        }
+        
+        let maxScore = Math.max(scores[1], scores[2], scores[3]);
+        let candidates = [];
+        if (scores[1] === maxScore) candidates.push(1);
+        if (scores[2] === maxScore) candidates.push(2);
+        if (scores[3] === maxScore) candidates.push(3);
+        let mainCat = candidates.includes(1) ? 1 : (candidates.includes(2) ? 2 : 3);
+        
+        if (mainCat === 1) {
+            if (userAnswers[10] === 'A') return '莫吉托';
+            if (userAnswers[8] === 'A') return '气泡酒';
+            if (userAnswers[3] === 'A') return '果酒';
+            if (userAnswers[11] === 'B' || userAnswers[12] === 'B') return '龙舌兰';
+            return '百利甜';
+        }
+        if (mainCat === 2) {
+            if (userAnswers[15] === 'C' || userAnswers[5] === 'C') return '茅台';
+            if (userAnswers[4] === 'B' || userAnswers[7] === 'B') return '伏特加';
+            if (userAnswers[5] === 'D' || userAnswers[6] === 'B') return '朗姆酒';
+            if (userAnswers[6] === 'C' || userAnswers[11] === 'A') return '劲酒';
+            return '威士忌';
+        }
+        if (mainCat === 3) {
+            if (userAnswers[1] === 'B' || userAnswers[4] === 'A') return '啤酒';
+            if (userAnswers[9] === 'A' || userAnswers[8] === 'D') return '麦曲黄酒';
+            if (userAnswers[2] === 'C' || userAnswers[3] === 'B') return '红葡萄酒';
+            if (userAnswers[1] === 'D' || userAnswers[5] === 'B') return '白葡萄酒';
+            return '清酒';
+        }
+        return '清酒';
+    }
+    
+    // ==================== 结果文案 ====================
+    const resultTexts = {
+        '莫吉托': { icon: '🍸', title: '莫吉托', sbti: 'MALO（吗喽）', fullDesc: '天生自带热闹光环，有TA在的地方绝不会冷场。喜欢组局、捧场、当气氛催化剂，喝的是莫吉托，活得像派对本身。气氛组担当，偶尔会嗨过头，但没人忍心怪TA。', tagline: '有TA在就不会冷场，喝的是莫吉托，活的是派对。' },
+        '气泡酒': { icon: '🥂', title: '气泡酒', sbti: 'SEXY（尤物）', fullDesc: '举手投足都是戏，像气泡酒一样自带升腾的吸引力。TA不一定最漂亮，但一定最会“活出样子”。魅力四射，存在即聚光灯，让人忍不住想靠近又怕被灼伤。', tagline: '存在即聚光灯，靠近就会被灼伤。' },
+        '果酒': { icon: '🍹', title: '果酒', sbti: 'Love（恋爱脑）', fullDesc: '一谈恋爱就全身心投入，像果酒一样甜得直白、醉得飞快。恋爱脑上头，会为对方改行程、换喜好、写小作文。清醒时也懂道理，但爱起来完全不听道理。', tagline: '爱起来完全不讲道理。' },
+        '龙舌兰': { icon: '🥃', title: '龙舌兰', sbti: 'Actor（演员）', fullDesc: '表面云淡风轻，实则句句在晒。像龙舌兰一样，喝时带盐又带酸，回味全是“不经意”的高光。凡尔赛十级，TA的烦恼听起来都很贵，但你又不好拆穿。', tagline: '句句不经意，句句在高处。' },
+        '百利甜': { icon: '🍼', title: '百利甜', sbti: 'Cool（甜心刺客）', fullDesc: '外表软糯、说话温柔，像百利甜一样顺口好欺。但别被表象骗了——关键时刻，TA会笑着说出最扎心的实话，甜中带刀，刀刀命中要害。甜心外表，刺客内心。', tagline: '甜中带刀，刀刀命中要害。' },
+        '威士忌': { icon: '🥃', title: '威士忌', sbti: 'BOSS（领导者）', fullDesc: '不解释、不道歉、不回头看爆炸。像威士忌一样深沉有分量，喝的是掌控感。霸道总裁本裁，话少事大，习惯扛责任，偶尔孤独，但绝不承认。', tagline: '不解释、不道歉、不回头看爆炸。' },
+        '伏特加': { icon: '🍸', title: '伏特加', sbti: 'Eggroll King（卷王）', fullDesc: '永远在忙、永远在进步、永远在帮别人兜底。像伏特加一样干净利落、后劲十足。付出型人格，TA不说累，但如果你心疼TA，TA会加倍对你好。', tagline: '永远在忙，永远在帮别人兜底。' },
+        '朗姆酒': { icon: '🍹', title: '朗姆酒', sbti: 'Fish（海王）', fullDesc: '对谁都好，等于对谁都不负责。像朗姆酒一样甜润顺口、适配任何饮料。海王体质，TA真心喜欢过每一个人，只是“喜欢”的保质期比较短。', tagline: '对谁都好，等于对谁都不负责。' },
+        '茅台': { icon: '🍶', title: '茅台', sbti: 'Control（老狐狸）', fullDesc: '话不落地、酒不空杯、事不做绝。像茅台一样，不在度数高，而在“层次”深。喝的是人情世故，TA敬的不是酒，是利益与关系的平衡术。', tagline: '敬的不是酒，是利益与关系的平衡术。' },
+        '劲酒': { icon: '🧴', title: '劲酒', sbti: 'IMSB（自我攻击者）', fullDesc: 'TA的大脑里住着两个自己：一个负责冲锋，一个负责事后审判。做得好了觉得是运气，做砸了立刻启动自我批斗大会。自我拉扯，渴望被认可，不是不想快乐，是总觉得自己“不配先快乐”。', tagline: '明明没做错什么，却总在道歉。' },
+        '啤酒': { icon: '🍺', title: '啤酒', sbti: 'ZZZZ（躺平者）', fullDesc: '能坐着不站着，能躺着不坐着。像啤酒一样亲民、低负担、随时喊停。躺平选手，TA的人生哲学：不是没追求，是追不动了。', tagline: '不是没追求，是追不动了。' },
+        '麦曲黄酒': { icon: '🍶', title: '麦曲黄酒', sbti: 'Go Go（螃蟹老友）', fullDesc: '像麦曲黄酒一样，低调但重要。不争C位，但会默默帮队友挡刀、铺路、兜底。螃蟹老友，TA的成就感来自“因为我在，大家都顺利”。', tagline: '不争C位，但默默帮所有人兜底。' },
+        '红葡萄酒': { icon: '🍷', title: '红葡萄酒', sbti: 'MUM（妈妈）', fullDesc: '永远在照顾、永远在担心、永远最后一个坐下。像红葡萄酒一样温润、有沉淀、越品越懂。妈妈型人格，TA不是没有情绪，只是把情绪都让给了你。', tagline: '不是没有情绪，是把情绪都让给了你。' },
+        '白葡萄酒': { icon: '🥂', title: '白葡萄酒', sbti: 'SOLO（孤儿）', fullDesc: '像白葡萄酒一样，入口清亮，回味带酸。习惯独处，容易多想，对温度变化极度敏感。敏感、酸涩，不是不合群，而是群让TA太累。', tagline: '不是不合群，是群让TA太累。' },
+        '清酒': { icon: '🍶', title: '清酒', sbti: 'FAKE（伪人）', fullDesc: '初见以为是个佛系好人，像清酒一样柔和顺喉。但你不知道TA的“上头开关”在哪——一旦触发，情绪能把桌子掀了。表面温和、其实易上头。', tagline: '一旦触发，能把桌子掀了。' },
+        '归淳红曲黄酒': { icon: '🏆', title: '归淳红曲黄酒', sbti: 'Just Me（朋克养生）', fullDesc: '蹦迪前吃护肝片，火锅后喝凉茶，奶茶要点零卡糖，熬夜必须敷面膜。不是怕死，是想在“尽兴”和“活着”之间，活得更好更恣意。坚持自我，不为世界妥协。和归淳红曲黄酒一样，既走非遗传承，又不同于普通黄酒。杀出一条属于自己的路。', tagline: '恭喜你，你是那个不轻易被世界改变的人。' }
+    };
+    
+    // ==================== UI 函数 ====================
+    function getAnsweredCount() {
+        let count = 0;
+        for (let i = 1; i <= 15; i++) {
+            if (userAnswers[i]) count++;
+        }
+        return count;
+    }
+    
+    function updateProgressAndButtons() {
+        const answered = getAnsweredCount();
+        const progressBar = document.getElementById('progressBar');
+        const btnGroup = document.getElementById('btnGroup');
+        
+        if (answered > 0) {
+            progressBar.classList.remove('hidden');
+            btnGroup.classList.remove('hidden');
+            progressBar.innerHTML = `📝 已完成 ${answered} / 15 题`;
+        } else {
+            progressBar.classList.add('hidden');
+            btnGroup.classList.add('hidden');
+        }
+        
+        // 如果15题都答完了，显示结果
+        if (answered === 15) {
+            showResult();
+        }
+    }
+    
+    function renderCurrentQuestion() {
+        const q = questions[currentIndex];
+        const qNum = currentIndex + 1;
+        const savedChoice = userAnswers[qNum];
+        
+        document.getElementById('questionNum').innerHTML = `第 ${qNum} / 15 题`;
+        document.getElementById('questionText').innerHTML = q.text;
+        
+        const optionsContainer = document.getElementById('optionsContainer');
+        optionsContainer.innerHTML = '';
+        
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((opt, idx) => {
+            const letter = letters[idx];  
+            const isSelected = savedChoice === letter;
+            const optionDiv = document.createElement('div');
+            optionDiv.className = `option ${isSelected ? 'selected' : ''}`;
+            optionDiv.innerHTML = `
+                <div class="option-letter">${letter}.</div>
+                <div class="option-text">${opt}</div>
+            `;
+            optionDiv.addEventListener('click', () => {
+                // 保存答案
+                userAnswers[qNum] = letter;
+                // 更新选中样式
+                document.querySelectorAll('#optionsContainer .option').forEach(opt => opt.classList.remove('selected'));
+                optionDiv.classList.add('selected');
+                // 更新进度
+                updateProgressAndButtons();
+                // 自动跳到下一题（如果还没做完）
+                if (currentIndex < 14 && getAnsweredCount() < 15) {
+                    setTimeout(() => {
+                        currentIndex++;
+                        renderCurrentQuestion();
+                    }, 200);
+                }
+            });
+            optionsContainer.appendChild(optionDiv);
+        });
+    }
+    
+    function goToPrev() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        }
+    }
+    
+    function goToNext() {
+        if (currentIndex < 14) {
+            currentIndex++;
+            renderCurrentQuestion();
+        }
+    }
+    
+    function showResult() {
+        const result = getResult();
+        const data = resultTexts[result];
+        
+        // 隐藏题目区域
+        document.getElementById('questionsArea').classList.add('hidden');
+        document.getElementById('progressBar').classList.add('hidden');
+        document.getElementById('btnGroup').classList.add('hidden');
+        
+        // 显示结果
+        const resultDiv = document.getElementById('resultContainer');
+        resultDiv.innerHTML = `
+            <div class="result-card">
+                <div class="result-icon">${data.icon}</div>
+                <div class="result-title">${data.title}</div>
+                <div class="result-sub">${data.sbti}</div>
+                <div class="result-desc">${data.fullDesc}</div>
+                <div class="result-tagline">" ${data.tagline} "</div>
+                
+                <div class="result-qrcode">
+                    <div class="qr-title">📱 添加归淳小助理</div>
+                    <div class="qr-img">
+                        <img src="${QRCODE_IMG_SRC}" alt="客服微信二维码">
+                    </div>
+                    <div class="qr-note">长按识别 · 领取专属福利</div>
+                </div>
+            </div>
+            <div class="btn-group" style="margin: 20px 0; gap: 12px;">
+                <button id="saveImageBtn" style="background: #d63e3e; color: white;">保存图片</button>
+                <button id="shareBtn" style="background: #ff6b00; color: white;">分享给酒友</button>
+            </div>
+            <div class="btn-group">
+                <button id="restartBtn" class="btn-primary">🔄 重新测试</button>
+            </div>
+        `;
+        resultDiv.classList.remove('hidden');
+        
+        // 保存图片功能
+        document.getElementById('saveImageBtn')?.addEventListener('click', () => {
+            // 显示loading状态
+            const saveBtn = document.getElementById('saveImageBtn');
+            const originalText = saveBtn.textContent;
+            saveBtn.textContent = '保存中...';
+            saveBtn.disabled = true;
+            
+            setTimeout(() => {
+                saveResultAsImage(data, () => {
+                    // 恢复按钮状态
+                    saveBtn.textContent = originalText;
+                    saveBtn.disabled = false;
+                });
+            }, 100);
+        });
+        
+        // 将dataURL转换为Blob对象（iOS兼容）
+        function dataURLToBlob(dataURL) {
+            const arr = dataURL.split(',');
+            const mime = arr[0].match(/:(.*?);/)[1];
+            const bstr = atob(arr[1]);
+            let n = bstr.length;
+            const u8arr = new Uint8Array(n);
+            while (n--) {
+                u8arr[n] = bstr.charCodeAt(n);
+            }
+            return new Blob([u8arr], { type: mime });
+        }
+        
+        // 使用Canvas绘制并保存图片
+        function saveResultAsImage(resultData, callback) {
+            // 创建Canvas元素
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // 设置Canvas尺寸
+            const width = 400;
+            const height = 600;
+            canvas.width = width;
+            canvas.height = height;
+            
+            // 绘制背景
+            const gradient = ctx.createLinearGradient(0, 0, 0, height);
+            gradient.addColorStop(0, '#f5e6d3');
+            gradient.addColorStop(1, '#e8d5c0');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, width, height);
+            
+            // 绘制卡片
+            ctx.fillStyle = 'white';
+            ctx.roundRect(20, 20, width - 40, height - 40, 32);
+            ctx.fill();
+            
+            // 绘制图标
+            ctx.font = '64px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#333';
+            ctx.fillText(resultData.icon, width / 2, 100);
+            
+            // 绘制标题
+            ctx.font = '32px Arial';
+            ctx.font = 'bold 32px Arial';
+            ctx.fillStyle = '#8B3A3A';
+            ctx.fillText(resultData.title, width / 2, 150);
+            
+            // 绘制副标题
+            ctx.font = '16px Arial';
+            ctx.fillStyle = '#888';
+            ctx.fillText(resultData.sbti, width / 2, 180);
+            
+            // 绘制分隔线
+            ctx.strokeStyle = '#f0e6dc';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(60, 190);
+            ctx.lineTo(width - 60, 190);
+            ctx.stroke();
+            
+            // 绘制描述
+            ctx.font = '14px Arial';
+            ctx.fillStyle = '#444';
+            ctx.textAlign = 'left';
+            
+            // 文字换行（改进版）
+            const descLines = wrapTextImproved(ctx, resultData.fullDesc, 280, 14);
+            let y = 230;
+            descLines.forEach(line => {
+                ctx.fillText(line, 60, y);
+                y += 20;
+            });
+            
+            // 绘制标签
+            ctx.fillStyle = '#e8d5c0';
+            ctx.roundRect(width / 2 - 120, y + 10, 240, 40, 30);
+            ctx.fill();
+            
+            ctx.font = 'italic 14px Arial';
+            ctx.fillStyle = '#8B3A3A';
+            ctx.textAlign = 'center';
+            ctx.fillText(`" ${resultData.tagline} "`, width / 2, y + 35);
+            
+            // 绘制二维码区域
+            ctx.strokeStyle = '#f0e6dc';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(60, y + 70);
+            ctx.lineTo(width - 60, y + 70);
+            ctx.stroke();
+            
+            // 绘制二维码标题
+            ctx.font = '14px Arial';
+            ctx.fillStyle = '#8B3A3A';
+            ctx.fillText('📱 添加归淳小助理', width / 2, y + 100);
+            
+            // 绘制二维码
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = function() {
+                // 绘制二维码背景
+                ctx.fillStyle = '#f0e6dc';
+                ctx.roundRect(width / 2 - 50, y + 110, 100, 100, 16);
+                ctx.fill();
+                
+                // 绘制二维码图片
+                ctx.drawImage(img, width / 2 - 45, y + 115, 90, 90);
+                
+                // 绘制二维码说明
+                ctx.font = '11px Arial';
+                ctx.fillStyle = '#999';
+                ctx.fillText('长按识别 · 领取专属福利', width / 2, y + 230);
+                
+                // 导出图片 - 直接触发下载方案
+                try {
+                    const dataURL = canvas.toDataURL('image/png');
+                    
+                    // 检测是否为移动设备
+                    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+                    
+                    // 通用下载函数
+                    function downloadImage(url, filename) {
+                        const link = document.createElement('a');
+                        link.href = url;
+                        link.download = filename;
+                        link.style.display = 'none';
+                        document.body.appendChild(link);
+                        
+                        // 尝试多种点击方式
+                        try {
+                            // 方法1：直接点击
+                            link.click();
+                        } catch (e1) {
+                            try {
+                                // 方法2：使用MouseEvent
+                                const event = document.createEvent('MouseEvent');
+                                event.initMouseEvent('click', true, true, window, 1, 0, 0, 0, 0, false, false, false, false, 0, null);
+                                link.dispatchEvent(event);
+                            } catch (e2) {
+                                try {
+                                    // 方法3：使用PointerEvent
+                                    const event = new PointerEvent('click', {
+                                        bubbles: true,
+                                        cancelable: true,
+                                        view: window
+                                    });
+                                    link.dispatchEvent(event);
+                                } catch (e3) {
+                                    console.error('所有点击方法都失败:', e3);
+                                    throw e3;
+                                }
+                            }
+                        }
+                        
+                        // 清理
+                        setTimeout(() => {
+                            if (document.body.contains(link)) {
+                                document.body.removeChild(link);
+                            }
+                        }, 100);
+                    }
+                    
+                    if (isMobile) {
+                        // 移动设备方案
+                        const blob = dataURLToBlob(dataURL);
+                        const url = URL.createObjectURL(blob);
+                        
+                        // 直接触发下载
+                        downloadImage(url, `酒格测试结果_${resultData.title}.png`);
+                        
+                        // 清理URL对象
+                        setTimeout(() => {
+                            URL.revokeObjectURL(url);
+                        }, 1000);
+                    } else {
+                        // 桌面设备方案
+                        downloadImage(dataURL, `酒格测试结果_${resultData.title}.png`);
+                    }
+                } catch (error) {
+                    console.error('保存图片失败:', error);
+                    // 降级方案：显示提示
+                    if (typeof window.alert === 'function') {
+                        alert('保存失败，请尝试截图保存');
+                    }
+                }
+                
+                // 调用回调
+                if (callback) callback();
+            };
+            img.onerror = function() {
+                // 调用回调
+                if (callback) callback();
+            };
+            img.src = QRCODE_IMG_SRC;
+        }
+        
+        // 改进的文字换行函数
+        function wrapTextImproved(ctx, text, maxWidth, fontSize) {
+            const lines = [];
+            let currentLine = '';
+            
+            // 逐字符处理，确保中文也能正确换行
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const testLine = currentLine + char;
+                const metrics = ctx.measureText(testLine);
+                
+                if (metrics.width <= maxWidth) {
+                    currentLine = testLine;
+                } else {
+                    lines.push(currentLine);
+                    currentLine = char;
+                }
+            }
+            
+            if (currentLine) {
+                lines.push(currentLine);
+            }
+            
+            return lines;
+        }
+        
+
+        
+        // 分享给酒友功能
+        document.getElementById('shareBtn')?.addEventListener('click', () => {
+            // 兼容移动端的复制方法
+            function copyToClipboard(text) {
+                // 尝试使用现代API
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(text);
+                } else {
+                    // 回退方法，适用于不支持clipboard API的浏览器
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-999999px';
+                    textArea.style.top = '-999999px';
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    const result = document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    return result ? Promise.resolve() : Promise.reject(new Error('复制失败'));
+                }
+            }
+            
+            copyToClipboard(window.location.href).then(() => {
+                // 确保在移动端也能显示提示
+                if (typeof window.alert === 'function') {
+                    alert('链接已复制，快分享给您的酒友吧。');
+                } else {
+                    // 降级方案：显示一个临时的提示元素
+                    const toast = document.createElement('div');
+                    toast.style.position = 'fixed';
+                    toast.style.top = '50%';
+                    toast.style.left = '50%';
+                    toast.style.transform = 'translate(-50%, -50%)';
+                    toast.style.background = 'rgba(0, 0, 0, 0.7)';
+                    toast.style.color = 'white';
+                    toast.style.padding = '12px 20px';
+                    toast.style.borderRadius = '8px';
+                    toast.style.zIndex = '9999';
+                    toast.style.fontSize = '14px';
+                    toast.textContent = '链接已复制，快分享给您的酒友吧。';
+                    document.body.appendChild(toast);
+                    setTimeout(() => {
+                        document.body.removeChild(toast);
+                    }, 2000);
+                }
+            }).catch(err => {
+                if (typeof window.alert === 'function') {
+                    alert('复制失败，请手动复制链接');
+                } else {
+                    // 降级方案：显示一个临时的提示元素
+                    const toast = document.createElement('div');
+                    toast.style.position = 'fixed';
+                    toast.style.top = '50%';
+                    toast.style.left = '50%';
+                    toast.style.transform = 'translate(-50%, -50%)';
+                    toast.style.background = 'rgba(0, 0, 0, 0.7)';
+                    toast.style.color = 'white';
+                    toast.style.padding = '12px 20px';
+                    toast.style.borderRadius = '8px';
+                    toast.style.zIndex = '9999';
+                    toast.style.fontSize = '14px';
+                    toast.textContent = '复制失败，请手动复制链接';
+                    document.body.appendChild(toast);
+                    setTimeout(() => {
+                        document.body.removeChild(toast);
+                    }, 2000);
+                }
+            });
+        });
+        
+        document.getElementById('restartBtn')?.addEventListener('click', () => {
+            // 重置所有状态
+            userAnswers = {};
+            currentIndex = 0;
+            resultDiv.classList.add('hidden');
+            document.getElementById('questionsArea').classList.remove('hidden');
+            renderCurrentQuestion();
+            updateProgressAndButtons();
+        });
+    }
+    
+    // 初始化
+    renderCurrentQuestion();
+    updateProgressAndButtons();
+    document.getElementById('prevBtn').addEventListener('click', goToPrev);
+    document.getElementById('nextBtn').addEventListener('click', goToNext);
+</script>
 </body>
 </html>
